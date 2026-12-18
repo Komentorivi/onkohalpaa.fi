@@ -1,0 +1,2 @@
+/*! © 2026 onkohalpaa.fi. Kaikki oikeudet pidätetään. Ehdot: https://github.com/Komentorivi/onkohalpaa.fi/blob/main/LICENSE */
+(function(){var e=document.currentScript,a=Math.floor(Date.now()/(+e.getAttribute("data-min")*6e4));try{var t=+sessionStorage.getItem("onkohalpaa-tuore");t&&Math.abs(Date.now()-t)<3e4&&(a="t"+t)}catch{}document.write('<script src="'+e.getAttribute("data-tiedosto")+"?"+a+'"><\/script>')})();

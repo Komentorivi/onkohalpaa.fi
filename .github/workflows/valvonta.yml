@@ -1,0 +1,61 @@
+# Tarkistaa sivun ulkopuolelta: vastaako se ja ovatko tiedot tuoreita. Jos ajo epäonnistuu, GitHub lähettää sähköpostin.
+# Yksittäiset puuttuvat tiedot valvotaan muualla, tämä huomaa päivityksen tai koko sivun pysähtymisen.
+name: Sivun valvonta
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      kokeilu:
+        description: "Epäonnistu tahallaan (sähköpostin kokeilu)"
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  tarkista:
+    name: Onko sivu ajan tasalla
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tarkista onkohalpaa.fi
+        env:
+          KOKEILU: ${{ inputs.kokeilu }}
+        shell: python
+        run: |
+          import json, os, sys, time, urllib.request
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          def hae(polku):
+              for i in range(4):      # hetkellinen verkkovika ei hälytä
+                  try:
+                      q = urllib.request.Request("https://onkohalpaa.fi/" + polku, headers={"User-Agent": "onkohalpaa-valvonta"})
+                      return urllib.request.urlopen(q, timeout=30).read().decode("utf-8")
+                  except Exception as e:
+                      virhe = e
+                      time.sleep(45)
+              sys.exit("::error::Sivu ei vastaa (%s): %r" % (polku or "etusivu", virhe))
+
+          if os.environ.get("KOKEILU") == "true":
+              sys.exit("::error::Kokeilu: mitään vikaa ei ole.")
+          viat = []
+          for s in ("", "mobiili.html"):
+              if "data.js" not in hae(s) and "lataa.js" not in hae(s):
+                  viat.append("Sivun sisältö on väärä: " + (s or "etusivu"))
+          try:
+              D = json.loads(hae("data.js?t=%d" % time.time()).split("=", 1)[1].rstrip().rstrip(";"))
+              nyt = datetime.now(timezone.utc)
+              ika = (nyt - datetime.fromisoformat(D["haettu"])).total_seconds() / 3600
+              print("Tiedot %.1f h vanhoja, puutteet: %s" % (ika, D.get("puutteet")))
+              if ika > 3:
+                  viat.append("Tiedot eivät ole päivittyneet %.0f tuntiin: NUC, netti tai päivitys on poikki" % ika)
+              tanaan = nyt.astimezone(ZoneInfo("Europe/Helsinki")).strftime("%Y-%m-%d")
+              if sum(r["pv"] == tanaan and r["tot"] is not None for r in D["tunnit"]) < 23:
+                  viat.append("Tämän päivän hinnat puuttuvat")
+              if not isinstance(D.get("puutteet"), list):
+                  viat.append("NUCin oma valvonta ei toimi")
+          except (ValueError, KeyError, IndexError, TypeError) as e:
+              viat.append("Tiedosto data.js on rikki: %r" % e)
+          for v in viat:
+              print("::error::" + v)
+          sys.exit(1 if viat else 0)
