@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://komentorivi.goatcounter.com/count; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" as="script" media="(min-width:701px)" href="alku.js?v=3b7f4c19">
-<link rel="preload" as="style" media="(min-width:701px)" href="taysi.css?v=ce3245b0">
+<link rel="preload" as="style" media="(min-width:701px)" href="taysi.css?v=4d1dbfe7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onko halpaa? Pörssisähkön hinta nyt, huomenna ja ennuste</title>
 <meta name="description" content="Onko pörssisähkö nyt halpaa? Näe sähkön hinta tunneittain tänään ja huomenna sekä ennuste neljälle päivälle. Kerro, milloin kannattaa saunoa, pestä pyykit ja ladata auto.">
@@ -34,13 +34,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="alku.js?v=3b7f4c19"></script>
 <style>:where(html){--pohja:#0e0b14;--kortti:#17131f;--teksti:#f1edf7;--himmea:#9a90ad;--reuna:#2a2436;background:var(--pohja)}:where(html[data-ulkoasu=vaalea]){--pohja:#f4f2f7;--kortti:#ffffff;--teksti:#1d1826;--himmea:#5f5770;--reuna:#e2dde9}:where(body){color:var(--teksti);font-family:Bahnschrift,Segoe UI,sans-serif}</style>
-<link rel="stylesheet" href="taysi.css?v=ce3245b0">
+<link rel="stylesheet" href="taysi.css?v=4d1dbfe7">
 </head>
 <body>
 <link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="siirto.js">
-<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-1.js?v=461140cf">
-<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-2.js?v=2566d4c1">
-<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-3.js?v=0018fb2f">
+<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-1.js?v=b4a53e58">
+<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-2.js?v=c9976ba3">
+<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-3.js?v=208d2eda">
 <link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="lataa.js?v=f2675d72">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="raita" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.8" height="7.5" fill="#0e0b14" fill-opacity=".22"/></pattern><pattern id="raita1" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="7.5" fill="#0e0b14" fill-opacity="0.2"/></pattern><pattern id="raita2" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7.5" fill="#0e0b14" fill-opacity="0.26"/></pattern><pattern id="raita3" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="7.5" fill="#0e0b14" fill-opacity="0.32"/></pattern><pattern id="raita4" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.6" height="7.5" fill="#0e0b14" fill-opacity="0.38"/></pattern></defs></svg>
 <p id="vanha" hidden style="margin:0;padding:9px 16px;background:#e6b84a;color:#17131f;font-size:14px;text-align:center"></p>
@@ -95,7 +95,7 @@
 <dialog id="asetukset" aria-labelledby="as-ots"><div class="as-yla"><h3 id="as-ots">Asetukset</h3><button type="button" class="sulje" id="as-sulje" aria-label="Sulje tallentamatta">✕</button></div>
 <div class="as-runko" tabindex="-1" autofocus>
 <details class="ohje" id="as-rajat" open><summary>Omat hintarajat, c/kWh</summary>
-<p>Mikä pörssihinta on sinulle halpaa ja mikä kallista? Värit tulevat aina pörssihinnasta, myös silloin kun katsot kokonaishintaa.</p>
+<p>Mikä pörssihinta on sinulle halpaa ja mikä kallista? Värit tulevat aina pörssihinnasta, myös silloin kun katsot kokonaishintaa. Hinta verrataan rajoihin yhden desimaalin tarkkuudella, ja tasan rajalla oleva hinta on kohtalaista.</p>
 <div class="rajakentat">
 <div><label for="as-r1"><span class="piste" style="background:#58c77a"></span>Halpaa alle</label><input id="as-r1" type="text" inputmode="decimal" autocomplete="off" placeholder="5"></div>
 <div><label for="as-r2"><span class="piste" style="background:#e5566b"></span>Kallista yli</label><input id="as-r2" type="text" inputmode="decimal" autocomplete="off" placeholder="12"></div>
@@ -129,8 +129,9 @@
 <details class="ohje"><summary>Yleis-, yö- vai kausisiirto: mikä minulla on?</summary>
 <p>Siirtotuote määrää, mitä sähkön siirto maksaa eri aikoina. Sopimuksessa on aina yksi tuote kerrallaan:</p>
 <p><b>Yleissiirto:</b> sama hinta yötä päivää, kesät talvet.</p>
-<p><b>Yösiirto:</b> yöllä halvempi ympäri vuoden, yleensä klo 22–7. Myös päivän hinta on usein eri kuin yleissiirrossa.</p>
-<p><b>Kausisiirto:</b> kalliimpi vain talvella päiväsaikaan, yleensä 1.11.–31.3. maanantaista lauantaihin klo 7–22. Talviöisin, talvisunnuntaisin ja koko kesän hinta on halvempi.</p>
+<p><b>Yösiirto:</b> yöllä halvempi ympäri vuoden, yleensä klo 22–7. Joillakin yhtiöillä halvempi hinta on voimassa myös sunnuntaisin koko päivän. Myös päivän hinta on usein eri kuin yleissiirrossa.</p>
+<p><b>Kausisiirto:</b> kalliimpi vain talvella päiväsaikaan, yleensä 1.11.–31.3. maanantaista lauantaihin klo 7–22. Talviöisin ja koko kesän hinta on halvempi, useimmilla yhtiöillä myös talvisunnuntaisin.</p>
+<p><b>Sunnuntait vaihtelevat:</b> joillakin yhtiöillä kausisiirron kalliimpi hinta on voimassa talvella joka päivä, myös sunnuntaisin, ja joillakin vain maanantaista perjantaihin.</p>
 <p>Kellonajat vaihtelevat yhtiöittäin. Sivu laskee hinnat valitsemasi yhtiön ajoilla, ja ajat lukevat asetuksissa tuotteen kohdalla.</p>
 <p><b>Mistä tarkistan:</b> katso sähkön siirron laskua tai siirtoyhtiösi verkkopalvelua. Tuotteen nimi lukee usein laskun siirto-osan otsikossa. Sen näkee myös siirtomaksun riveistä: yksi hinta on yleissiirto, päivä ja yö on yösiirto, talvipäivä (tai talviarkipäivä) ja muu aika on kausisiirto. Jos et ole varma, kysy siirtoyhtiöltäsi.</p>
 <p><b>Mikä kannattaa:</b> yö- ja kausisiirrossa kuukausimaksu on usein suurempi, joten ne sopivat yleensä taloihin, joissa sähköä kuluu paljon halvempaan aikaan, esimerkiksi lämmitykseen. Kuukausimaksut eivät ole mukana tämän sivun hinnoissa, joten vertaa myös ne hinnastosta. Tuotteen vaihdosta sovitaan siirtoyhtiön kanssa.</p></details>
@@ -159,10 +160,10 @@
 <template>
 <span data-tiedosto="data.js" data-min="10"></span>
 <script src="siirto.js"></script>
-<script src="taysi-1.js?v=461140cf"></script>
-<script src="taysi-2.js?v=2566d4c1"></script>
+<script src="taysi-1.js?v=b4a53e58"></script>
+<script src="taysi-2.js?v=c9976ba3"></script>
 <span data-tiedosto="kiinnitys-data.js" data-min="60"></span>
-<script src="taysi-3.js?v=0018fb2f"></script>
+<script src="taysi-3.js?v=208d2eda"></script>
 </template>
 <script src="lataa.js?v=f2675d72"></script>
 <i id="loppu" hidden></i>

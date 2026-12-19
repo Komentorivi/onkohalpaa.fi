@@ -2,6 +2,7 @@
 // h: [voimaan, energiamaksu c/kWh (alv mukana, ilman sähköveroa), perusmaksu €/kk (3x25 A), lähde]; lähde h = yhtiön oma hinnasto, v = Omakotiliiton vertailu 4.5.2026
 // Neljäs kenttä: muut siirtotuotteet, yo = yösiirto ja kausi = kausisiirto: [aika, [[voimaan, kalliimpi, halvempi]...], 1 = lisäksi tehomaksu]; ajat selitetään tiedostossa omat.js
 // Tulevat hinnat ovat mukana valmiiksi: sivu valitsee hinnan päivämäärän mukaan, joten ne vaihtuvat itsestään.
+// VEROT: sähkövero ja huoltovarmuusmaksu [voimaan, c/kWh alv mukana], vanhin ensin. Sivu valitsee veron saman päivän mukaan kuin siirron (verot); vero = tänään voimassa oleva.
 window.SIIRTO = (() => {
   const YHTIOT = [
     ["Alajärven Sähkö", "https://www.alajarvensahko.fi/hinnastomme/", [["2026-08-01", 5.95, 15.15, "h"]], {"yo": ["22-7", [["2026-08-01", 5.44, 3.46]]]}],
@@ -81,7 +82,7 @@ window.SIIRTO = (() => {
     ["Vimpelin Voima", "https://www.vimpelinvoima.fi/hinnasto-ehdot/", [["2026-03-01", 5.49, 14.9, "h"]], {"yo": ["22-7", [["2026-03-01", 4.99, 2.99]]], "kausi": ["talvi", [["2026-03-01", 5.49, 3.28]]]}],
     ["VSV Sähköverkko (Vakka-Suomi)", "https://vsv.fi/sahkoverkko/hinnastot-ja-sopimusehdot", [["2026-01-01", 4.3, 17.8, "h"]], {"yo": ["22-7", [["2026-01-01", 4.3, 2.2]]], "kausi": ["talvi", [["2026-01-01", 4.3, 2.2]]]}],
     ["Äänekosken Energia", "https://www.aanekoskenenergia.fi/asiakaspalvelu/hinnasto/verkkopalvelu-ja-liittymat-hinnasto/", [["2026-07-01", 4.89, 14.0, "h"]], {"yo": ["22-7", [["2026-07-01", 4.54, 2.16]]], "kausi": ["talvi", [["2026-07-01", 4.64, 2.2]]]}]
-  ], VEROT = [["2026-04-01", 2.92]];
+  ], VEROT = [["2024-09-01", 2.83], ["2026-04-01", 2.92]];
   const tanaan = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Helsinki" });
   const voimassa = (h) => h.filter((x) => x[0] <= tanaan).pop() || h[0];
   const luku = (v) => v.toFixed(2).replace(".", ","), pvm = (s) => s.split("-").reverse().map(Number).join(".");
@@ -94,5 +95,5 @@ window.SIIRTO = (() => {
       (!tuote && y.seur && y.seur[1] !== y.c ? " Uusi hinta " + pvm(y.seur[0]) + (y.sen ? "–" + pvm(new Date(Date.parse(y.sen[0]) - 864e5).toISOString().slice(0, 10)) : " alkaen") + " on " + luku(y.seur[1]) + " c/kWh, ja se vaihtuu tänne itsestään." : "") +
       (https(y.u) ? ' <a style="color:inherit" href="' + esc(y.u) + '" target="_blank" rel="noopener">Avaa hinnasto</a>' : "");
   };
-  return { paivitetty: "2026-12-13", vero: voimassa(VEROT)[1], yhtiot, tieto };
+  return { paivitetty: "2026-12-13", vero: voimassa(VEROT)[1], verot: VEROT, yhtiot, tieto };
 })();

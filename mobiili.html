@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://komentorivi.goatcounter.com/count; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preload" as="script" href="alku-mobiili.js?v=27367e31">
-<link rel="preload" as="style" href="mobiili.css?v=3bbdcacb">
+<link rel="preload" as="script" href="alku-mobiili.js?v=b4d4830b">
+<link rel="preload" as="style" href="mobiili.css?v=3a908c35">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0b14">
 <link rel="manifest" href="manifest.webmanifest?v=3">
@@ -30,14 +30,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://onkohalpaa.fi/">
-<script src="alku-mobiili.js?v=27367e31" data-sivu="mobiili"></script>
+<script src="alku-mobiili.js?v=b4d4830b" data-sivu="mobiili"></script>
 <style>:where(html){--pohja:#0e0b14;--kortti:#17131f;--teksti:#f1edf7;--himmea:#9a90ad;--reuna:#2a2436;background:var(--pohja)}:where(html[data-ulkoasu=vaalea]){--pohja:#f4f2f7;--kortti:#ffffff;--teksti:#1d1826;--himmea:#5f5770;--reuna:#e2dde9}:where(body){color:var(--teksti);font-family:Bahnschrift,Segoe UI,sans-serif}</style>
-<link rel="stylesheet" href="mobiili.css?v=3bbdcacb">
+<link rel="stylesheet" href="mobiili.css?v=3a908c35">
 </head>
 <body>
 <link rel="preload" as="script" fetchpriority="low" href="siirto.js">
-<link rel="preload" as="script" fetchpriority="low" href="mobiili-1.js?v=f2883dbe">
-<link rel="preload" as="script" fetchpriority="low" href="mobiili-2.js?v=521568ca">
+<link rel="preload" as="script" fetchpriority="low" href="mobiili-1.js?v=879f1865">
+<link rel="preload" as="script" fetchpriority="low" href="mobiili-2.js?v=365be57a">
 <link rel="preload" as="script" fetchpriority="low" href="lataa.js?v=f2675d72">
 <p id="vanha" role="status" hidden style="margin:-18px -18px 14px;padding:9px 16px;background:#e6b84a;color:#17131f;font-size:16.5px;line-height:1.4;text-align:center"></p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="raita" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="3.6" fill="#0e0b14" fill-opacity=".42"/></pattern><pattern id="raita1" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.8" height="3.6" fill="#0e0b14" fill-opacity="0.34"/></pattern><pattern id="raita2" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="3.6" fill="#0e0b14" fill-opacity="0.42"/></pattern><pattern id="raita3" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="3.6" fill="#0e0b14" fill-opacity="0.5"/></pattern><pattern id="raita4" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="3.6" fill="#0e0b14" fill-opacity="0.58"/></pattern></defs></svg>
@@ -74,7 +74,7 @@
 <dialog id="asetukset" aria-labelledby="as-ots"><div class="as-yla"><h3 id="as-ots">Asetukset</h3><button type="button" class="sulje" id="as-sulje" aria-label="Sulje tallentamatta">✕</button></div>
 <div class="as-runko" tabindex="-1" autofocus>
 <details class="ohje" id="as-rajat" open><summary>Omat hintarajat, c/kWh</summary>
-<p>Mikä pörssihinta on sinulle halpaa ja mikä kallista? Värit tulevat aina pörssihinnasta, myös silloin kun katsot kokonaishintaa.</p>
+<p>Mikä pörssihinta on sinulle halpaa ja mikä kallista? Värit tulevat aina pörssihinnasta, myös silloin kun katsot kokonaishintaa. Hinta verrataan rajoihin yhden desimaalin tarkkuudella, ja tasan rajalla oleva hinta on kohtalaista.</p>
 <div class="rajakentat">
 <div><label for="as-r1"><span class="piste" style="background:#58c77a"></span>Halpaa alle</label><input id="as-r1" type="text" inputmode="decimal" autocomplete="off" placeholder="5"></div>
 <div><label for="as-r2"><span class="piste" style="background:#e5566b"></span>Kallista yli</label><input id="as-r2" type="text" inputmode="decimal" autocomplete="off" placeholder="12"></div>
@@ -108,8 +108,9 @@
 <details class="ohje"><summary>Yleis-, yö- vai kausisiirto: mikä minulla on?</summary>
 <p>Siirtotuote määrää, mitä sähkön siirto maksaa eri aikoina. Sopimuksessa on aina yksi tuote kerrallaan:</p>
 <p><b>Yleissiirto:</b> sama hinta yötä päivää, kesät talvet.</p>
-<p><b>Yösiirto:</b> yöllä halvempi ympäri vuoden, yleensä klo 22–7. Myös päivän hinta on usein eri kuin yleissiirrossa.</p>
-<p><b>Kausisiirto:</b> kalliimpi vain talvella päiväsaikaan, yleensä 1.11.–31.3. maanantaista lauantaihin klo 7–22. Talviöisin, talvisunnuntaisin ja koko kesän hinta on halvempi.</p>
+<p><b>Yösiirto:</b> yöllä halvempi ympäri vuoden, yleensä klo 22–7. Joillakin yhtiöillä halvempi hinta on voimassa myös sunnuntaisin koko päivän. Myös päivän hinta on usein eri kuin yleissiirrossa.</p>
+<p><b>Kausisiirto:</b> kalliimpi vain talvella päiväsaikaan, yleensä 1.11.–31.3. maanantaista lauantaihin klo 7–22. Talviöisin ja koko kesän hinta on halvempi, useimmilla yhtiöillä myös talvisunnuntaisin.</p>
+<p><b>Sunnuntait vaihtelevat:</b> joillakin yhtiöillä kausisiirron kalliimpi hinta on voimassa talvella joka päivä, myös sunnuntaisin, ja joillakin vain maanantaista perjantaihin.</p>
 <p>Kellonajat vaihtelevat yhtiöittäin. Sivu laskee hinnat valitsemasi yhtiön ajoilla, ja ajat lukevat asetuksissa tuotteen kohdalla.</p>
 <p><b>Mistä tarkistan:</b> katso sähkön siirron laskua tai siirtoyhtiösi verkkopalvelua. Tuotteen nimi lukee usein laskun siirto-osan otsikossa. Sen näkee myös siirtomaksun riveistä: yksi hinta on yleissiirto, päivä ja yö on yösiirto, talvipäivä (tai talviarkipäivä) ja muu aika on kausisiirto. Jos et ole varma, kysy siirtoyhtiöltäsi.</p>
 <p><b>Mikä kannattaa:</b> yö- ja kausisiirrossa kuukausimaksu on usein suurempi, joten ne sopivat yleensä taloihin, joissa sähköä kuluu paljon halvempaan aikaan, esimerkiksi lämmitykseen. Kuukausimaksut eivät ole mukana tämän sivun hinnoissa, joten vertaa myös ne hinnastosta. Tuotteen vaihdosta sovitaan siirtoyhtiön kanssa.</p></details>
@@ -136,9 +137,9 @@
 <template>
 <span data-tiedosto="data.js" data-min="10"></span>
 <script src="siirto.js"></script>
-<script src="mobiili-1.js?v=f2883dbe"></script>
+<script src="mobiili-1.js?v=879f1865"></script>
 <span data-tiedosto="kiinnitys-data.js" data-min="60"></span>
-<script src="mobiili-2.js?v=521568ca"></script>
+<script src="mobiili-2.js?v=365be57a"></script>
 </template>
 <script src="lataa.js?v=f2675d72"></script>
 <i id="loppu" hidden></i>
