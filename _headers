@@ -1,0 +1,13 @@
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
+/siirto.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
