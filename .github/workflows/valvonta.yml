@@ -3,7 +3,7 @@
 name: Sivun valvonta
 on:
   schedule:
-    - cron: "37 */3 * * *"
+    - cron: "23,53 * * * *"      # GitHub jättää osan ajoista väliin: tiheä ajastus pitää välin lyhyenä (21.12.2026)
   workflow_dispatch:
     inputs:
       kokeilu:
@@ -22,7 +22,7 @@ jobs:
           KOKEILU: ${{ inputs.kokeilu }}
         shell: python
         run: |
-          import json, os, sys, time, urllib.request
+          import json, os, re, sys, time, urllib.request
           from datetime import datetime, timezone
           from zoneinfo import ZoneInfo
 
@@ -40,8 +40,25 @@ jobs:
               sys.exit("::error::Kokeilu: mitään vikaa ei ole.")
           viat = []
           for s in ("", "mobiili.html"):
-              if "data.js" not in hae(s) and "lataa.js" not in hae(s):
+              h = hae(s)
+              osat = set(re.findall(r'(?:src|href)="([\w-]+\.(?:js|css)(?:\?v=\w+)?)"', h))
+              if "lataa.js" not in h or len(osat) < 4:
                   viat.append("Sivun sisältö on väärä: " + (s or "etusivu"))
+              for o in sorted(osat):      # jokainen sivun tiedosto löytyy eikä ole tyhjä
+                  if len(hae(o)) < 100:
+                      viat.append("Tiedosto on tyhjä: " + o)
+          for o in ("http://onkohalpaa.fi/", "http://www.onkohalpaa.fi/", "https://www.onkohalpaa.fi/"):      # ohjautuvatko muut osoitteet oikealle sivulle
+              for i in range(4):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(o, headers={"User-Agent": "onkohalpaa-valvonta"}), timeout=30)
+                      if r.geturl() == "https://onkohalpaa.fi/":
+                          break
+                      virhe = r.geturl()
+                  except Exception as e:
+                      virhe = repr(e)
+                  time.sleep(15)
+              else:
+                  viat.append("Osoite %s ei ohjaudu sivulle: %s" % (o, virhe))
           try:
               D = json.loads(hae("data.js?t=%d" % time.time()).split("=", 1)[1].rstrip().rstrip(";"))
               nyt = datetime.now(timezone.utc)
