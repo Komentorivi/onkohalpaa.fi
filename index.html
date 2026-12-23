@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://komentorivi.goatcounter.com/count; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" as="script" media="(min-width:701px)" href="alku.js?v=1457ec78">
-<link rel="preload" as="style" media="(min-width:701px)" href="taysi.css?v=6550bb0f">
+<link rel="preload" as="style" media="(min-width:701px)" href="taysi.css?v=f45bf141">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onko halpaa? Pörssisähkön hinta nyt, huomenna ja ennuste</title>
 <meta name="description" content="Onko pörssisähkö nyt halpaa? Näe sähkön hinta tunneittain tänään ja huomenna sekä ennuste neljälle päivälle. Kerro, milloin kannattaa saunoa, pestä pyykit ja ladata auto.">
@@ -34,13 +34,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="alku.js?v=1457ec78"></script>
 <style>:where(html){--pohja:#0e0b14;--kortti:#17131f;--teksti:#f1edf7;--himmea:#9a90ad;--reuna:#2a2436;background:var(--pohja)}:where(html[data-ulkoasu=vaalea]){--pohja:#f4f2f7;--kortti:#ffffff;--teksti:#1d1826;--himmea:#5f5770;--reuna:#e2dde9}:where(body){color:var(--teksti);font-family:Bahnschrift,Segoe UI,sans-serif}</style>
-<link rel="stylesheet" href="taysi.css?v=6550bb0f">
+<link rel="stylesheet" href="taysi.css?v=f45bf141">
 </head>
 <body>
 <link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="siirto.js">
-<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-1.js?v=8275b7ae">
+<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-1.js?v=0752bc64">
 <link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-2.js?v=c0cef930">
-<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-3.js?v=d24aa97c">
+<link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="taysi-3.js?v=b426e573">
 <link rel="preload" as="script" fetchpriority="low" media="(min-width:701px)" href="lataa.js?v=5d7ed95f">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="raita" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.8" height="7.5" fill="#0e0b14" fill-opacity=".22"/></pattern><pattern id="raita1" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="7.5" fill="#0e0b14" fill-opacity="0.2"/></pattern><pattern id="raita2" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7.5" fill="#0e0b14" fill-opacity="0.26"/></pattern><pattern id="raita3" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="7.5" fill="#0e0b14" fill-opacity="0.32"/></pattern><pattern id="raita4" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.6" height="7.5" fill="#0e0b14" fill-opacity="0.38"/></pattern></defs></svg>
 <p id="vanha" hidden style="margin:0;padding:9px 16px;background:#e6b84a;color:#17131f;font-size:14px;text-align:center"></p>
@@ -106,7 +106,7 @@
 <div class="rajakentat"><div><label for="as-paiva">Hinta, c/kWh</label><input id="as-paiva" type="text" inputmode="decimal" autocomplete="off" placeholder="4,50"></div><div><label for="as-yo">Yöhinta, jos se on eri</label><input id="as-yo" type="text" inputmode="decimal" autocomplete="off" placeholder="sama hinta"></div>
 <div><label for="as-yoalku">Yö alkaa</label><select id="as-yoalku"></select></div><div><label for="as-yoloppu">Yö päättyy</label><select id="as-yoloppu"></select></div></div></div>
 <p id="as-tieto" class="as-selite" hidden></p>
-<div id="as-margl" class="as-marg"><label for="as-marg">Sähkösopimuksen marginaali, c/kWh</label><input id="as-marg" type="text" inputmode="decimal" autocomplete="off" placeholder="0,50"></div>
+<div id="as-margl"><div class="as-marg"><label for="as-marg">Pörssisähkön marginaali,&nbsp;c/kWh</label><input id="as-marg" type="text" inputmode="decimal" autocomplete="off" placeholder="0,50" aria-describedby="as-margo"></div><p class="as-selite" id="as-margo">Sähköyhtiösi lisä pörssihintaan, katso sopimuksesta tai laskulta.</p></div>
 <label for="as-ulkoasu">Ulkoasu</label><select id="as-ulkoasu"><option value="auto">Selaimen mukaan</option><option value="tumma">Tumma</option><option value="vaalea">Vaalea</option></select>
 <p class="as-info">Siirto, sähkövero ja marginaali lisätään kaikkiin hintoihin ja kaavioihin, kun valitset oman yhtiösi. Asetukset tallentuvat vain tähän selaimeen.</p>
 <details class="ohje"><summary>Lisää sivu puhelimen aloitusnäytölle</summary>
@@ -160,10 +160,10 @@
 <template>
 <span data-tiedosto="data.js" data-min="10"></span>
 <script src="siirto.js"></script>
-<script src="taysi-1.js?v=8275b7ae"></script>
+<script src="taysi-1.js?v=0752bc64"></script>
 <script src="taysi-2.js?v=c0cef930"></script>
 <span data-tiedosto="kiinnitys-data.js" data-min="60"></span>
-<script src="taysi-3.js?v=d24aa97c"></script>
+<script src="taysi-3.js?v=b426e573"></script>
 </template>
 <script src="lataa.js?v=5d7ed95f"></script>
 <i id="loppu" hidden></i>

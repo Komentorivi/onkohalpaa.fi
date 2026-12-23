@@ -36,8 +36,8 @@
 </head>
 <body>
 <link rel="preload" as="script" fetchpriority="low" href="siirto.js">
-<link rel="preload" as="script" fetchpriority="low" href="mobiili-1.js?v=78ea040f">
-<link rel="preload" as="script" fetchpriority="low" href="mobiili-2.js?v=4666a466">
+<link rel="preload" as="script" fetchpriority="low" href="mobiili-1.js?v=1a7268b5">
+<link rel="preload" as="script" fetchpriority="low" href="mobiili-2.js?v=6cba1201">
 <link rel="preload" as="script" fetchpriority="low" href="lataa.js?v=5d7ed95f">
 <p id="vanha" role="status" hidden style="margin:-18px -18px 14px;padding:9px 16px;background:#e6b84a;color:#17131f;font-size:16.5px;line-height:1.4;text-align:center"></p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="raita" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="3.6" fill="#0e0b14" fill-opacity=".42"/></pattern><pattern id="raita1" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.8" height="3.6" fill="#0e0b14" fill-opacity="0.34"/></pattern><pattern id="raita2" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="3.6" fill="#0e0b14" fill-opacity="0.42"/></pattern><pattern id="raita3" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="3.6" fill="#0e0b14" fill-opacity="0.5"/></pattern><pattern id="raita4" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="3.6" fill="#0e0b14" fill-opacity="0.58"/></pattern></defs></svg>
@@ -85,7 +85,7 @@
 <div class="rajakentat"><div><label for="as-paiva">Hinta, c/kWh</label><input id="as-paiva" type="text" inputmode="decimal" autocomplete="off" placeholder="4,50"></div><div><label for="as-yo">Yöhinta, jos se on eri</label><input id="as-yo" type="text" inputmode="decimal" autocomplete="off" placeholder="sama hinta"></div>
 <div><label for="as-yoalku">Yö alkaa</label><select id="as-yoalku"></select></div><div><label for="as-yoloppu">Yö päättyy</label><select id="as-yoloppu"></select></div></div></div>
 <p id="as-tieto" class="as-selite" hidden></p>
-<div id="as-margl" class="as-marg"><label for="as-marg">Sähkösopimuksen marginaali, c/kWh</label><input id="as-marg" type="text" inputmode="decimal" autocomplete="off" placeholder="0,50"></div>
+<div id="as-margl"><div class="as-marg"><label for="as-marg">Pörssisähkön marginaali,&nbsp;c/kWh</label><input id="as-marg" type="text" inputmode="decimal" autocomplete="off" placeholder="0,50" aria-describedby="as-margo"></div><p class="as-selite" id="as-margo">Sähköyhtiösi lisä pörssihintaan, katso sopimuksesta tai laskulta.</p></div>
 <label for="as-ulkoasu">Ulkoasu</label><select id="as-ulkoasu"><option value="auto">Selaimen mukaan</option><option value="tumma">Tumma</option><option value="vaalea">Vaalea</option></select>
 <p class="as-info">Siirto, sähkövero ja marginaali lisätään kaikkiin hintoihin ja kaavioihin, kun valitset oman yhtiösi. Asetukset tallentuvat vain tähän selaimeen.</p>
 <details class="ohje"><summary>Lisää sivu puhelimen aloitusnäytölle</summary>
@@ -137,9 +137,9 @@
 <template>
 <span data-tiedosto="data.js" data-min="10"></span>
 <script src="siirto.js"></script>
-<script src="mobiili-1.js?v=78ea040f"></script>
+<script src="mobiili-1.js?v=1a7268b5"></script>
 <span data-tiedosto="kiinnitys-data.js" data-min="60"></span>
-<script src="mobiili-2.js?v=4666a466"></script>
+<script src="mobiili-2.js?v=6cba1201"></script>
 </template>
 <script src="lataa.js?v=5d7ed95f"></script>
 <i id="loppu" hidden></i>
