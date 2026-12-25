@@ -4,7 +4,7 @@
  "short_name": "Onko halpaa?",
  "description": "Pörssisähkön hinta nyt ja ennuste neljäksi päiväksi",
  "lang": "fi",
- "start_url": "./",
+ "start_url": "mobiili.html?sovellus",
  "scope": "./",
  "display": "standalone",
  "background_color": "#f4f2f7",
